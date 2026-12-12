@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guia de cuidados · Macramê</title><style>
+:root{--rosa:#F7D9D7;--mauva:#BA979B;--bege:#F3E5D6;--marrom:#473728;--dourado:#A77343;--bg:#FBF6F1}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--marrom);line-height:1.45}
+.wrap{max-width:460px;margin:0 auto;padding:20px 16px 40px}
+.brand{font-family:Georgia,serif;font-size:22px;letter-spacing:1px;color:var(--marrom)}
+.brand small{display:block;font-family:inherit;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--dourado)}
+h1{font-family:Georgia,serif;font-weight:500;font-size:28px;margin:18px 0 6px}
+.lead{margin:0 0 18px;font-size:15px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(71,55,40,.08)}
+.card.homeo{background:var(--rosa)}
+.card.alert{background:var(--marrom);color:#fff}
+.card h2{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dourado);margin:0 0 10px}
+.card.alert h2{color:var(--rosa)}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 6px}
+input[type=number]{width:100%;font-size:22px;padding:12px;border:1.5px solid var(--mauva);border-radius:12px;color:var(--marrom);background:#fff}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto;border:1.5px solid var(--mauva);background:#fff;color:var(--marrom);border-radius:999px;padding:9px 12px;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--marrom);border-color:var(--marrom);color:#fff}
+.dose{font-family:Georgia,serif;font-size:44px;line-height:1;margin:6px 0 2px}
+.dose span{font-size:18px}
+.meta{font-size:14px}
+.note{font-size:13px;background:var(--bege);border-radius:10px;padding:10px 12px;margin-top:10px}
+.block{font-size:15px}
+ul{padding-left:18px;margin:6px 0}
+li{margin-bottom:4px}
+.foot{font-size:12px;text-align:center;opacity:.8;margin-top:20px}
+.hidden{display:none}
+.card.warn{background:#fff;border:2px solid var(--dourado)}
+.card.warn h2{color:var(--dourado)}
+.warn .block::before{content:'⚠ ';color:var(--dourado);font-weight:700}
+
+.top{display:flex;align-items:center;justify-content:space-between}
+.back{border:0;background:none;color:var(--dourado);font-size:15px;padding:6px 0;cursor:pointer}
+.screen{display:none}.screen.on{display:block}
+.topic{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:#fff;border-radius:16px;padding:16px;margin-bottom:10px;box-shadow:0 1px 3px rgba(71,55,40,.08);color:var(--marrom);font-size:17px;cursor:pointer}
+.topic .ic{width:44px;height:44px;border-radius:12px;background:var(--rosa);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.topic small{display:block;font-size:13px;opacity:.75}
+.btn{display:block;width:100%;border:0;border-radius:12px;background:var(--marrom);color:#fff;font-size:15px;padding:13px;margin-top:12px;cursor:pointer}
+.step{margin:0 0 10px}.step b{color:var(--marrom)}
+</style><meta name="theme-color" content="#473728">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Guia Macramê">
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body><div class="wrap">
+<div class="top"><div class="brand">macramê<small>clínica pediátrica</small></div><button class="back hidden" id="back" onclick="go('home')">‹ Início</button></div>
+
+<section class="screen on" id="s-home">
+  <h1>Guia de cuidados</h1>
+  <p class="lead">Orientações da Dra. Sabrina para os quadros mais comuns do dia a dia.</p>
+  <p class="meta" id="exclusivo" style="color:var(--dourado);margin:-8px 0 14px"></p>
+  <div class="card warn" style="border:2px solid var(--dourado)">
+    <div class="block">Este guia é para os quadros leves do dia a dia. Na dúvida, ou diante de qualquer sinal de alerta, procure o pronto-socorro.</div>
+    <button class="btn" onclick="go('ps')">Ver os sinais de alerta</button>
+  </div>
+  <button class="topic" onclick="go('febre')"><span class="ic">🌡️</span><span>Febre<small>Quando medicar e quando observar</small></span></button>
+  <button class="topic" onclick="go('garganta')"><span class="ic">🍯</span><span>Dor de garganta<small>Belladonna, própolis, mel e ibuprofeno</small></span></button>
+  <button class="topic" onclick="go('tosse')"><span class="ic">🫁</span><span>Tosse<small>Seca ou com catarro, lavagem nasal e inalação</small></span></button>
+  <button class="topic" onclick="go('virose')"><span class="ic">🥤</span><span>Virose, vômitos e diarreia<small>Hidratação, homeopatia, zinco e probiótico</small></span></button>
+  <button class="topic" onclick="go('picada')"><span class="ic">🦟</span><span>Picada de inseto<small>Compressa, pomada, homeopatia e antialérgico</small></span></button>
+  <button class="topic" onclick="go('verao')"><span class="ic">☀️</span><span>Protetor solar e repelente<small>Como usar e marcas sugeridas por idade</small></span></button>
+  <button class="topic" onclick="go('calc')"><span class="ic">💧</span><span>Calculadora de dose<small>Dipirona, paracetamol e ibuprofeno</small></span></button>
+  <button class="topic" onclick="go('ps')"><span class="ic">🚑</span><span>Quando procurar o pronto-socorro<small>Todos os sinais de alerta reunidos</small></span></button>
+  <button class="topic" onclick="go('contatos')"><span class="ic">📞</span><span>Contatos da Macramê<small>Recepção, canal de dúvidas e recesso</small></span></button>
+</section>
+
+<section class="screen" id="s-febre">
+  <h1>Febre</h1>
+  <p class="lead">Olhamos para a criança, não para o número do termômetro.</p>
+  <div class="card homeo">
+    <h2>Homeopatia em toda febre</h2>
+    <div class="block"><b>Belladonna</b>: 5 gotas ou 5 glóbulos, 3 vezes ao dia, até 48 horas depois do último episódio de febre.</div>
+    <div class="note">Febre abaixo de 38,5 °C e criança bem (brincando, se alimentando, hidratada): pode usar só a Belladonna e observar.<br><br>Febre a partir de 38,5 °C, ou criança desconfortável: mantenha a Belladonna e associe o antitérmico.</div>
+    <button class="btn" onclick="go('calc')">Calcular a dose do antitérmico</button>
+    <div class="note">Quer um guia completo de homeopatia para os quadros agudos das crianças? Conheça a Farmacinha da Dra. Sabrina. Informações com a recepção.</div>
+  </div>
+  <div class="card alert">
+    <h2>Procure atendimento se</h2>
+    <ul>
+      <li>bebê com menos de 3 meses tiver febre (exceto a febre de 24 a 48 horas depois da vacina, veja na calculadora)</li>
+      <li>a febre durar mais de 72 horas</li>
+      <li>a criança ficar muito prostrada, mesmo quando a febre baixa</li>
+      <li>tiver dificuldade para respirar</li>
+      <li>aparecerem manchas roxas ou vermelhas que não somem ao apertar</li>
+      <li>tiver convulsão</li>
+      <li>houver sinais de desidratação: pouco xixi, boca seca, choro sem lágrima</li>
+    </ul>
+  </div>
+</section>
+
+<section class="screen" id="s-garganta">
+  <h1>Dor de garganta</h1>
+  <p class="lead">A criança reclama de dor para engolir e a garganta está vermelha.</p>
+  <div class="card homeo">
+    <h2>Homeopatia</h2>
+    <div class="block"><b>Belladonna</b>: 5 gotas ou 5 glóbulos, 3 vezes ao dia, por pelo menos 7 dias, até a melhora do quadro.</div>
+    <div class="block" style="margin-top:10px"><b>Mercurius solubilis</b>, para dor de garganta mais intensa: 5 gotas ou 5 glóbulos, 3 vezes ao dia, por pelo menos 7 dias, até a melhora do quadro.</div>
+  </div>
+  <div class="card">
+    <h2>Própolis</h2>
+    <p class="step">Prefira o <b>extrato de própolis verde, aquoso e orgânico</b>: não tem álcool e é mais bem aceito. Sprays e mel com própolis costumam ter pouca concentração.</p>
+    <p class="step">Use por <b>7 a 10 dias, 3 vezes ao dia</b>. Pode misturar em água de coco, suco natural ou chá morno (nunca quente).</p>
+    <label>Idade</label>
+    <div class="seg" id="pidade">
+      <button data-v="0">Menos de 1 ano</button>
+      <button data-v="1" class="on">1 a 12 anos</button>
+      <button data-v="13">Acima de 12 anos</button>
+    </div>
+    <div id="ppesoBox"><label for="ppeso">Peso (kg)</label>
+    <input id="ppeso" type="number" inputmode="decimal" min="0" step="0.1" placeholder="Ex.: 15"></div>
+    <div id="presult" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <h2>Mel</h2>
+    <p class="step">Só a partir de 1 ano. Antes disso, o mel não deve ser oferecido.</p>
+    <p class="step"><b>1 a 3 anos:</b> 1 colher de chá, 3 vezes ao dia.<br><b>Acima de 3 anos:</b> meia colher de sopa, 3 vezes ao dia.</p>
+  </div>
+  <div class="card">
+    <h2>Ibuprofeno para a dor</h2>
+    <p class="step">Para dor de garganta, a dose do ibuprofeno é maior que a da febre, com efeito anti-inflamatório. A partir de 6 meses.</p>
+    <button class="btn" onclick="presetIbu()">Calcular a dose do ibuprofeno</button>
+  </div>
+  <div class="card alert">
+    <h2>Procure atendimento se</h2>
+    <ul>
+      <li>a criança não consegue engolir, nem a saliva</li>
+      <li>a voz ficar abafada</li>
+    </ul>
+  </div>
+</section>
+
+<section class="screen" id="s-tosse">
+  <h1>Tosse</h1>
+  <p class="lead">Seca ou com catarro, o cuidado é o mesmo.</p>
+  <div class="card homeo">
+    <h2>Xarope homeopático</h2>
+    <div class="block"><b>Stodal xarope</b>, 2 a 3 vezes ao dia, por 7 a 10 dias, até a melhora do quadro.</div>
+    <div class="note"><b>Menores de 5 anos:</b> 2,5 mL por vez (no máximo 7,5 mL por dia).<br><b>A partir de 5 anos:</b> 5 mL por vez.<br><b>Adultos:</b> 15 mL por vez.</div>
+  </div>
+  <div class="card">
+    <h2>Lavagem nasal</h2>
+    <p class="step">Com <b>soro fisiológico</b>, quantas vezes forem necessárias para tirar a secreção do nariz.</p>
+    <h2 style="margin-top:14px">Inalação</h2>
+    <p class="step">Somente com <b>soro fisiológico</b>, sem acrescentar nenhum remédio.</p>
+  </div>
+  <div class="card">
+    <h2>Tosse irritativa, com cara de alergia</h2>
+    <p class="step">Pode associar o <b>Allegra Pediátrico</b> (fexofenadina 6 mg/mL), a partir de 6 meses.</p>
+    <p class="step"><b>6 meses a 2 anos:</b> 2,5 mL a cada 12 horas.<br><b>2 a 11 anos:</b> 5 mL a cada 12 horas.<br><b>A partir de 12 anos:</b> Allegra comprimido, na dose da bula.</p>
+  </div>
+  <div class="card alert">
+    <h2>Procure atendimento se</h2>
+    <ul>
+      <li>a respiração ficar rápida</li>
+      <li>tiver chiado no peito</li>
+      <li>as costelas ficarem marcando ao respirar</li>
+      <li>a saturação no oxímetro ficar abaixo de 92%</li>
+      <li>os lábios ficarem arroxeados</li>
+      <li>a criança gemer ao respirar</li>
+      <li>o bebê tiver dificuldade para mamar ou comer por causa do cansaço</li>
+      <li>tiver crises de tosse que deixam a criança roxa, que terminam em vômito ou com pausas na respiração</li>
+      <li>bebê com menos de 3 meses com tosse</li>
+    </ul>
+  </div>
+</section>
+
+<section class="screen" id="s-virose">
+  <h1>Virose, vômitos e diarreia</h1>
+  <p class="lead">O mais importante é manter a criança hidratada.</p>
+  <div class="card">
+    <h2>Soro de reidratação oral</h2>
+    <p class="step">Ofereça depois de cada evacuação líquida, aos poucos, em pequenos goles. Opções: <b>Pedialyte 45</b> (pronto para beber) e <b>Rehidrat 50</b> (sachê para diluir em água, seguindo a embalagem).</p>
+    <p class="step"><b>Menores de 1 ano:</b> 50 a 100 mL.<br><b>1 a 10 anos:</b> 100 a 200 mL.<br><b>Acima de 10 anos:</b> o quanto aceitar.</p>
+    <p class="step"><b>Depois de um vômito:</b> se deu o remédio para vômito, espere cerca de 1 hora e então volte a oferecer o soro, em pequenos goles.</p>
+    <p class="step"><b>Não ofereça</b> Gatorade e outras bebidas esportivas, refrigerante ou sucos adoçados.</p>
+  </div>
+  <div class="card">
+    <h2>Alimentação</h2>
+    <p class="step">Mantenha o aleitamento materno e a alimentação, com refeições mais leves e em menor quantidade, mais vezes ao dia.</p>
+    <p class="step">Prefira arroz, legumes cozidos, carnes magras, banana e maçã. Evite frituras, alimentos gordurosos e doces.</p>
+    <p class="step">Ofereça mais água ao longo do dia. Chás e sucos, de preferência sem açúcar.</p>
+  </div>
+  <div class="card homeo">
+    <h2>Homeopatia</h2>
+    <div class="block"><b>Nux vomica</b> para vômitos e náuseas: 5 gotas ou 5 glóbulos, 3 vezes ao dia, por 3 a 5 dias, até a melhora.</div>
+    <div class="block" style="margin-top:10px"><b>Podophyllum</b> para diarreia: 5 gotas ou 5 glóbulos, 3 vezes ao dia, por pelo menos 7 dias, até a melhora.</div>
+  </div>
+  <div class="card">
+    <h2>Zinco, por 10 a 14 dias</h2>
+    <p class="step">Indicado para crianças até 5 anos.</p>
+    <p class="step"><b>Até 6 meses:</b> 10 mg por dia.<br><b>De 6 meses a 5 anos:</b> 20 mg por dia.</p>
+    <p class="step"><b>Unizinco solução oral 4 mg/mL:</b> 2,5 mL por dia até 6 meses e 5 mL por dia de 6 meses a 5 anos.<br><b>BioZinc gotas 10 mg/mL:</b> 1 mL por dia até 6 meses e 2 mL por dia de 6 meses a 5 anos.<br><b>Zintrix gotas 2 mg/gota:</b> 5 gotas por dia até 6 meses e 10 gotas por dia de 6 meses a 5 anos.</p>
+  </div>
+  <div class="card">
+    <h2>Probiótico, por 30 dias</h2>
+    <p class="step">O uso vai além dos dias de diarreia: os 30 dias ajudam a reequilibrar o intestino depois da virose.</p>
+    <p class="step"><b>ProVance Mini sachê:</b> 1 sachê ao dia, dissolvido em água ou outra bebida.</p>
+    <p class="step"><b>Culturelle Junior sachê</b>, a partir de 1 ano: 1 sachê ao dia, em alimento ou bebida fria.</p>
+  </div>
+  <div class="card">
+    <h2>Desconforto, gases e dor</h2>
+    <p class="step"><b>Cocyntal</b>, medicamento homeopático, para desconforto abdominal e gases: 1 flaconete, com intervalo mínimo de 1 hora, até 8 vezes ao dia.</p>
+    <p class="step">Se tiver dor, pode usar dipirona, paracetamol ou ibuprofeno.</p>
+    <button class="btn" onclick="go('calc')">Calcular a dose para dor</button>
+  </div>
+  <div class="card">
+    <h2>Remédio para vômitos</h2>
+    <p class="step"><b>Ondansetrona</b>. Na farmácia, você encontra em três apresentações:</p>
+    <p class="step"><b>Vonau Flash</b> (comprimido que dissolve na língua):<br>6 meses a 2 anos: meio comprimido de 4 mg<br>2 a 10 anos: 1 comprimido de 4 mg<br>Acima de 10 anos: 1 comprimido de 8 mg</p>
+    <p class="step"><b>Ondif</b> (filme que dissolve na língua, sem água):<br>6 meses a 2 anos: meio filme de 4 mg (corte o filme ao meio)<br>2 a 10 anos: 1 filme de 4 mg<br>Acima de 10 anos: 1 filme de 8 mg</p>
+    <p class="step"><b>Ondset solução oral 0,8 mg/mL</b> (com copo dosador):<br>6 meses a 2 anos: 2,5 mL<br>2 a 10 anos: 5 mL<br>Acima de 10 anos: 10 mL</p>
+    <p class="step">Pode repetir <b>a cada 8 horas</b>, se a náusea continuar. Se os vômitos forem persistentes, procure avaliação médica e confira os sinais de alerta abaixo.</p>
+  </div>
+  <div class="card alert">
+    <h2>Procure atendimento se</h2>
+    <ul>
+      <li>houver sinais de desidratação: boca seca, choro sem lágrima, olhos fundos, muita sede</li>
+      <li>ficar muitas horas sem fazer xixi</li>
+      <li>não aceitar água nem soro</li>
+      <li>os vômitos não melhorarem com a medicação</li>
+      <li>a diarreia aumentar em frequência ou volume, ou não melhorar em 2 dias</li>
+      <li>tiver sangue nas fezes</li>
+      <li>recusar os alimentos</li>
+      <li>ficar muito sonolenta ou prostrada</li>
+    </ul>
+  </div>
+</section>
+
+<section class="screen" id="s-picada">
+  <h1>Picada de inseto</h1>
+  <p class="lead">Coceira, vermelhidão e inchaço no local da picada.</p>
+  <div class="card">
+    <h2>Primeiros cuidados</h2>
+    <p class="step"><b>Compressa fria</b> no local, para aliviar a coceira e o inchaço.</p>
+    <p class="step"><b>Pomada de Apis mellifica</b> (Almeida Prado): passe 3 vezes ao dia.</p>
+    <p class="step"><b>Magic Balm da Verdi Natural</b>, bálsamo para picadas: outra opção para aliviar a coceira.</p>
+  </div>
+  <div class="card homeo">
+    <h2>Homeopatia</h2>
+    <div class="block"><b>Apis mellifica</b>: 5 gotas ou 5 glóbulos, 3 vezes ao dia, até a melhora.</div>
+  </div>
+  <div class="card">
+    <h2>Coceira intensa</h2>
+    <p class="step">Pode usar o <b>Allegra Pediátrico</b> (fexofenadina 6 mg/mL), a partir de 6 meses.</p>
+    <p class="step"><b>6 meses a 2 anos:</b> 2,5 mL a cada 12 horas.<br><b>2 a 11 anos:</b> 5 mL a cada 12 horas.<br><b>A partir de 12 anos:</b> Allegra comprimido, na dose da bula.</p>
+  </div>
+  <div class="card">
+    <h2>Se não melhorar ou piorar</h2>
+    <p class="step">Use <b>hidrocortisona creme</b>, 1 vez ao dia, no local da picada. Durante o uso, evite expor a pele ao sol.</p>
+  </div>
+  <div class="card alert">
+    <h2>Procure atendimento se</h2>
+    <ul>
+      <li>o inchaço aumentar muito ou atingir o rosto, os lábios ou os olhos</li>
+      <li>aparecerem placas vermelhas pelo corpo</li>
+      <li>tiver falta de ar, chiado no peito ou vômitos depois da picada</li>
+      <li>a picada ficar quente, mais vermelha a cada dia, com pus, ou vier acompanhada de febre</li>
+    </ul>
+  </div>
+</section>
+
+<section class="screen" id="s-contatos">
+  <h1>Contatos da Macramê</h1>
+  <p class="lead">Rua Padre Estêvão Pernet, 718, sala 705 (Edifício Ferrara), Tatuapé, São Paulo.</p>
+  <div class="card">
+    <h2>Recepção</h2>
+    <p class="step">Para agendar consultas e vacinas.</p>
+    <p class="step"><b>(11) 2942-8060</b>, por telefone ou WhatsApp.</p>
+    <div style="display:flex;gap:8px"><a class="btn" style="text-align:center;text-decoration:none" href="tel:+551129428060">Ligar</a><a class="btn" style="text-align:center;text-decoration:none" href="https://wa.me/551129428060">WhatsApp</a></div>
+  </div>
+  <div class="card">
+    <h2>Canal de Dúvidas</h2>
+    <p class="step">WhatsApp para dúvidas sobre tratamentos, de segunda a sexta, das 7h às 17h, exceto feriados e recessos.</p>
+    <a class="btn" style="text-align:center;text-decoration:none" href="https://wa.me/5511911255246">WhatsApp (11) 91125-5246</a>
+  </div>
+  <div class="card">
+    <h2>Programa de Acompanhamento</h2>
+    <p class="step">As famílias do Programa de Acompanhamento têm um canal exclusivo, com suporte mais amplo, inclusive fora do horário comercial. Para conhecer o programa, fale com a recepção.</p>
+  </div>
+  <div class="card warn" style="border:2px solid var(--dourado)">
+    <h2>Recesso de fim de ano</h2>
+    <p class="step">O Canal de Dúvidas atende até <b>17 de dezembro</b> e volta em <b>11 de janeiro</b>.</p>
+    <p class="step">Durante o recesso, use este guia. Em caso de urgência ou sinais de alerta, procure o pronto-socorro.</p>
+  </div>
+</section>
+
+<section class="screen" id="s-verao">
+  <h1>Protetor solar e repelente</h1>
+  <p class="lead">Cuidados para aproveitar o verão com segurança.</p>
+  <div class="card">
+    <h2>Protetor solar</h2>
+    <p class="step"><b>Antes dos 6 meses:</b> proteção com sombra, roupas leves de manga longa e chapéu. Protetor solar só a partir dos 6 meses.</p>
+    <p class="step">Aplique 15 a 30 minutos antes de sair e reaplique a cada 2 horas e sempre depois da água ou de muito suor. Evite o sol forte entre 10h e 16h.</p>
+    <p class="step">Preferimos os filtros 100% minerais (óxido de zinco e dióxido de titânio).</p>
+  </div>
+  <div class="card">
+    <h2>Protetores 100% minerais, a partir de 6 meses</h2>
+    <p class="step">ISDIN Fusion Fluid Mineral Baby<br>Ollie Kids &amp; Baby (bastão)<br>Neutrogena Bebê Mineral<br>Neutrogena Kids Sheer Zinc<br>Brazinco (bastão)<br>Babyganics (bastão mineral)<br>Verdi Natural (loção mineral)</p>
+    <h2 style="margin-top:14px">Outras opções</h2>
+    <p class="step">Com filtros minerais e químicos: Mustela loção e Mustela bastão (rosto, orelhas e lábios). Também: Biokinder.</p>
+  </div>
+  <div class="card">
+    <h2>Repelente</h2>
+    <p class="step">Prefira versões infantis, com icaridina ou IR3535, e siga sempre a idade e o intervalo do rótulo.</p>
+    <p class="step"><b>3 meses a 1 ano:</b> uma vez ao dia.<br><b>1 a 12 anos:</b> até duas vezes ao dia.</p>
+    <p class="step">Coloque nas mãos do adulto e espalhe só nas áreas expostas, nunca por baixo da roupa. Não aplique nas mãos do bebê, perto dos olhos e da boca, nem em pele machucada. Retire no banho ao fim do dia.</p>
+    <p class="step"><b>Com protetor solar:</b> primeiro o protetor, aguarde alguns minutos e depois o repelente. Evite produtos 2 em 1.</p>
+  </div>
+  <div class="card">
+    <h2>Repelentes sugeridos</h2>
+    <p class="step"><b>A partir de 3 meses:</b> OFF! Baby, Exposis Bebê<br><b>A partir de 6 meses:</b> Exposis Infantil Gel, Granado Bebê, Babyganics<br><b>A partir de 1 ano:</b> OFF! Toque Leve<br><b>A partir de 2 anos:</b> Exposis Ultra Suave</p>
+    <p class="step">Antes dos 3 meses: mosquiteiro no berço e no carrinho, telas nas janelas e roupas leves de manga longa.</p>
+  </div>
+  <div class="card">
+    <h2>Repelente de tomada</h2>
+    <p class="step">Ajuda a proteger o quarto à noite. Use com o ambiente ventilado, longe da cabeceira, e siga as orientações da embalagem.</p>
+  </div>
+</section>
+
+<section class="screen" id="s-ps">
+  <h1>Quando procurar o pronto-socorro</h1>
+  <p class="lead">Na dúvida, procure avaliação médica. Estes sinais pedem atendimento.</p>
+  <div class="card alert">
+    <h2>Em qualquer situação</h2>
+    <ul>
+      <li>bebê com menos de 3 meses com febre (exceto a febre de 24 a 48 horas depois da vacina que passa com o remédio)</li>
+      <li>criança muito prostrada ou sonolenta, mesmo quando a febre baixa</li>
+      <li>convulsão</li>
+      <li>manchas roxas ou vermelhas na pele que não somem ao apertar</li>
+    </ul>
+  </div>
+  <div class="card alert">
+    <h2>Respiração</h2>
+    <ul>
+      <li>respiração rápida</li>
+      <li>chiado no peito</li>
+      <li>costelas marcando ao respirar</li>
+      <li>saturação no oxímetro abaixo de 92%</li>
+      <li>lábios arroxeados</li>
+      <li>gemido ao respirar</li>
+      <li>bebê com dificuldade para mamar ou comer por causa do cansaço</li>
+      <li>crises de tosse que deixam a criança roxa, terminam em vômito ou com pausas na respiração</li>
+      <li>bebê com menos de 3 meses com tosse</li>
+    </ul>
+  </div>
+  <div class="card alert">
+    <h2>Febre</h2>
+    <ul><li>febre por mais de 72 horas</li></ul>
+  </div>
+  <div class="card alert">
+    <h2>Garganta</h2>
+    <ul>
+      <li>não consegue engolir, nem a saliva</li>
+      <li>voz abafada</li>
+    </ul>
+  </div>
+  <div class="card alert">
+    <h2>Vômitos e diarreia</h2>
+    <ul>
+      <li>sinais de desidratação: boca seca, choro sem lágrima, olhos fundos, muita sede</li>
+      <li>muitas horas sem fazer xixi</li>
+      <li>não aceita água nem soro</li>
+      <li>vômitos que não melhoram com a medicação</li>
+      <li>diarreia que aumenta ou não melhora em 2 dias</li>
+      <li>sangue nas fezes</li>
+      <li>recusa dos alimentos</li>
+    </ul>
+  </div>
+  <div class="card alert">
+    <h2>Picada de inseto</h2>
+    <ul>
+      <li>inchaço grande ou no rosto, lábios ou olhos</li>
+      <li>placas vermelhas pelo corpo</li>
+      <li>falta de ar, chiado ou vômitos depois da picada</li>
+      <li>picada quente, mais vermelha a cada dia, com pus ou com febre</li>
+    </ul>
+  </div>
+</section>
+
+<section class="screen" id="s-calc">
+  <h1>Calculadora de dose</h1>
+  <p class="lead">Digite a idade e o peso e escolha o remédio que você tem em casa.</p>
+  <div class="card">
+    <h2>Dados da criança</h2>
+    <label>Idade</label>
+    <div class="seg" id="idade">
+      <button data-v="0">Menos de 3 meses</button>
+      <button data-v="3">3 a 5 meses</button>
+      <button data-v="6" class="on">6 meses ou mais</button>
+    </div>
+    <label for="peso">Peso (kg)</label>
+    <input id="peso" type="number" inputmode="decimal" min="0" step="0.1" placeholder="Ex.: 12">
+    <label>Remédio</label>
+    <div class="seg" id="remedio">
+      <button data-v="dip" class="on">Dipirona</button>
+      <button data-v="par">Paracetamol</button>
+      <button data-v="ibu">Ibuprofeno</button>
+    </div>
+    <div id="parOpts" class="hidden">
+      <label>Qual paracetamol</label>
+      <div class="seg" id="pconc">
+        <button data-v="200" class="on">Gotas 200 mg/mL</button>
+        <button data-v="100">Tylenol Bebê 100 mg/mL</button>
+      </div>
+    </div>
+    <div id="ibuOpts" class="hidden">
+      <label>Concentração do frasco</label>
+      <div class="seg" id="conc">
+        <button data-v="50" class="on">50 mg/mL</button>
+        <button data-v="100">100 mg/mL</button>
+      </div>
+      <label>Para quê</label>
+      <div class="seg" id="uso">
+        <button data-v="febre" class="on">Febre</button>
+        <button data-v="garganta">Dor de garganta ou de ouvido</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="resultado"></div>
+
+
+</section>
+
+<p class="foot">Este guia não substitui a avaliação médica.<br>Dra. Sabrina Gois Santos · Pediatra e homeopata · CRM/SP 151597</p>
+</div>
+<script>
+
+const st={idade:6,remedio:'dip',conc:50,uso:'febre',pconc:200};
+function seg(id,key,num){
+  document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');st[key]=num?Number(b.dataset.v):b.dataset.v;calc();
+  });
+}
+seg('idade','idade',true);seg('remedio','remedio',false);seg('conc','conc',true);seg('uso','uso',false);seg('pconc','pconc',true);
+document.getElementById('peso').oninput=calc;
+const INT='a cada 6 horas, no máximo 4 vezes ao dia';
+const gotas=n=>n+(n===1?' gota':' gotas');
+
+function calc(){
+  const out=document.getElementById('resultado');out.className='card';
+  const W=()=>out.className='card warn';
+  document.getElementById('parOpts').classList.toggle('hidden',st.remedio!=='par');
+  document.getElementById('ibuOpts').classList.toggle('hidden',st.remedio!=='ibu');
+  const kg=parseFloat(String(document.getElementById('peso').value).replace(',','.'));
+
+  const MENOS3='<b>Bebê com menos de 3 meses com febre precisa de avaliação médica.</b> Não dê antitérmico: procure atendimento.<br><br>Exceção: febre nas primeiras 24 a 48 horas depois da vacina, que passa com o remédio e sem outros sinais de alerta. Nesse caso, pode usar apenas o paracetamol e observar o bebê. Se a febre persistir, procure avaliação médica.';
+  const NAO=(t)=>{out.className='card alert';out.innerHTML='<h2>Não recomendado</h2><div class="block">'+t+'</div>';};
+  if(st.idade===0&&st.remedio==='dip'){NAO('A dipirona não é recomendada para bebês com menos de 3 meses.<br><br>'+MENOS3);return;}
+  if(st.remedio==='ibu'&&st.idade<6){NAO('O ibuprofeno não é recomendado antes dos 6 meses.'+(st.idade===0?'<br><br>'+MENOS3:' Para esta idade, use dipirona ou paracetamol.'));return;}
+  const AV=st.idade===0?'<div class="note" style="border:2px solid var(--dourado)">⚠ '+MENOS3+'</div>':'';
+  if(!kg||kg<=0){out.innerHTML='<h2>Resultado</h2><div class="meta">Digite o peso da criança para ver a dose.</div>'+AV;return;}
+  if(kg<5&&st.remedio!=='par'){W();out.innerHTML='<h2>Atenção</h2><div class="block">Para crianças com menos de 5 kg, procure avaliação médica antes de medicar. O paracetamol pode ser calculado para este peso.</div>';return;}
+
+  let nome,dose,max,interv,extra='',un=null;
+  if(st.remedio==='dip'){
+    nome='Dipirona gotas 500 mg/mL';max=40;
+    dose=Math.min(Math.max(Math.round(kg)-1,1),max);
+    interv=INT;
+    extra='<div class="note">Muitas famílias usam 1 gota por quilo. A orientação da Dra. Sabrina é dar 1 gota a menos que o peso da criança, como mostrado acima.</div>';
+  }else if(st.remedio==='par'){
+    interv=INT;
+    if(st.pconc===100){
+      nome='Tylenol Bebê 100 mg/mL';
+      if(kg>20){W();out.innerHTML='<h2>Atenção</h2><div class="block">A tabela do Tylenol Bebê vai até 20 kg. Para este peso, use o paracetamol gotas 200 mg/mL.</div>';return;}
+      dose=Math.round(kg*1.25)/10;max=2.5;un='mL';
+      extra='<div class="note">Use a seringa dosadora que vem na embalagem.</div>';
+    }else{
+      nome='Paracetamol gotas 200 mg/mL';max=35;
+      dose=Math.min(Math.round(kg),max);
+    }
+  }else{
+    nome='Ibuprofeno gotas '+st.conc+' mg/mL';
+    max=st.conc===50?40:20;
+    const f=(st.conc===50?1:0.5)*(st.uso==='garganta'?2:1);
+    dose=Math.min(Math.round(kg*f),max);
+    interv=INT;
+    extra='<div class="note">'+(st.uso==='garganta'
+      ?'Dose com efeito anti-inflamatório, indicada para dor de garganta ou de ouvido.'
+      :'Dose para febre. Para dor de garganta ou de ouvido, a dose é maior: escolha essa opção acima.')+'</div>';
+  }
+  out.innerHTML='<h2>'+nome+'</h2><div class="dose">'+(un?String(dose).replace('.',','):dose)+' <span>'+(un||(dose===1?'gota':'gotas'))+'</span></div>'+
+    '<div class="meta">'+interv+'.'+(dose===max?' Esta já é a dose máxima por vez.':'')+'</div>'+extra+AV;
+}
+calc();
+
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
+  document.getElementById('back').classList.toggle('hidden',id==='home');
+  if(location.hash!=='#'+id) history.pushState(null,'','#'+id);
+  window.scrollTo(0,0);
+}
+window.onpopstate=()=>go((location.hash||'#home').slice(1));
+function pick(id,v){document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));}
+function presetIbu(){st.remedio='ibu';st.uso='garganta';pick('remedio','ibu');pick('uso','garganta');calc();go('calc');}
+const ps={idade:1};
+document.querySelectorAll('#pidade button').forEach(b=>b.onclick=()=>{pick('pidade',b.dataset.v);ps.idade=Number(b.dataset.v);pcalc();});
+document.getElementById('ppeso').oninput=pcalc;
+function pcalc(){
+  const o=document.getElementById('presult');
+  document.getElementById('ppesoBox').classList.toggle('hidden',ps.idade!==1);
+  if(ps.idade===0){o.innerHTML='<div class="note" style="border:2px solid var(--dourado)">⚠ O própolis não é indicado antes de 1 ano.</div>';return;}
+  if(ps.idade===13){o.innerHTML='<div class="note"><b>10 a 20 gotas por dia</b>, divididas em 3 tomadas. Máximo de 30 gotas por dia.</div>';return;}
+  const kg=parseFloat(String(document.getElementById('ppeso').value).replace(',','.'));
+  if(!kg||kg<=0){o.innerHTML='<div class="meta">Digite o peso para ver a dose.</div>';return;}
+  const dia=Math.min(Math.round(kg),20), vez=Math.max(1,Math.floor(dia/3));
+  o.innerHTML='<div class="dose">'+vez+' <span>'+(vez===1?'gota':'gotas')+'</span></div><div class="meta">3 vezes ao dia ('+(vez*3)+' gotas no dia). Cerca de 1 gota por quilo por dia, no máximo 20 gotas por dia.</div>';
+}
+pcalc();
+go((location.hash||'#home').slice(1));
+</script><div id="gate" style="position:fixed;inset:0;background:var(--bg);z-index:50;display:none;overflow:auto">
+ <div class="wrap">
+  <div class="brand">macramê<small>clínica pediátrica</small></div>
+  <h1>Guia de cuidados</h1>
+  <p class="lead">Um presente da Dra. Sabrina, exclusivo para as famílias de pacientes da Macramê.</p>
+  <div class="card">
+   <label for="gnome">Nome da criança</label>
+   <input id="gnome" type="text" autocomplete="off" style="width:100%;font-size:18px;padding:12px;border:1.5px solid var(--mauva);border-radius:12px;color:var(--marrom)">
+   <label for="gcod">Código de acesso</label>
+   <input id="gcod" type="text" autocomplete="off" autocapitalize="characters" style="width:100%;font-size:18px;padding:12px;border:1.5px solid var(--mauva);border-radius:12px;color:var(--marrom);letter-spacing:3px;text-transform:uppercase">
+   <button class="btn" id="gbtn">Entrar</button>
+   <p id="gerr" class="meta" style="color:#9a3b2f;margin-top:10px"></p>
+  </div>
+  <p class="foot">O código foi enviado pela equipe Macramê, junto com o link do guia. Se não recebeu, fale com a recepção: (11) 2942-8060.</p>
+ </div>
+</div>
+<script>
+const K='mcr-guia-98ee6e4206bd';
+function norm(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z]/g,'');}
+function fnv(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h>>>0;}
+function codigo(nome){const n=norm(nome);if(!n)return '';const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let h=fnv(K+n),g=fnv(n+K+'x'),out='';for(let i=0;i<6;i++){const v=(i<3?h:g);out+=A[(v>>>(i%3*7))%A.length];}return out;}
+(function(){
+ const g=document.getElementById('gate');let ok=null;
+ try{ok=JSON.parse(localStorage.getItem('guiaMacrameAcesso')||'null');}catch(e){}
+ function libera(nome){g.style.display='none';const t=document.getElementById('exclusivo');if(t)t.textContent='Uso exclusivo da família de '+nome.trim().replace(/\s+/g,' ')+', paciente Macramê.';}
+ if(ok&&ok.n&&codigo(ok.n)===ok.c){libera(ok.n);}else{g.style.display='block';}
+ document.getElementById('gbtn').onclick=function(){
+  const n=document.getElementById('gnome').value,c=document.getElementById('gcod').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(n.trim()&&codigo(n)===c){try{localStorage.setItem('guiaMacrameAcesso',JSON.stringify({n:n,c:c}));}catch(e){}libera(n);}
+  else{document.getElementById('gerr').textContent='Nome ou código não conferem. Digite o nome da criança como foi enviado pela equipe.';}
+ };
+})();
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
+</body></html>
